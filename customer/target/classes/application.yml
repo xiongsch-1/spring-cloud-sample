@@ -62,3 +62,16 @@ feign:
         readTimeout: 2000
   circuitbreaker:
     enabled: true
+# 添加 Hystrix 配置
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 5000  # 全局默认5秒
+    service-a: # 针对 service-a 的配置
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 4500  # 比 Feign 的 readTimeout 略大
